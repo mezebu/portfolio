@@ -1,0 +1,93 @@
+"use client";
+
+import { Box, Grid, Typography, useTheme } from "@mui/material";
+import Image from "next/image";
+
+import { stickerDark, stickerLight } from "@/assets";
+import { StyledBigHeading } from "./styles";
+import { FlexCenter } from "@/styles/globalStyles";
+
+import SlideUp from "@/components/FramerAnimations/SlideUp";
+import HeroAccordion from "@/components/HeroAccordion/HeroAccordion";
+import ResumeBtn from "@/components/ResumeBtn/ResumeBtn";
+
+const Hero = () => {
+  const theme = useTheme();
+  return (
+    <Box>
+      <Box sx={{ overflow: "hidden" }}>
+        <SlideUp>
+          <StyledBigHeading variant="h1" align="center">
+            BUILDING DIGITAL EXPERIENCES{" "}
+          </StyledBigHeading>
+        </SlideUp>
+      </Box>
+      <Box sx={{ overflow: "hidden" }}>
+        <SlideUp>
+          <StyledBigHeading
+            variant="h1"
+            align="center"
+            sx={{
+              color: (theme) =>
+                theme.palette.mode === "light"
+                  ? theme.palette.primary.dark
+                  : theme.palette.secondary.light,
+            }}
+          >
+            CREATIVELY
+          </StyledBigHeading>
+        </SlideUp>
+      </Box>
+      <Box sx={{ overflow: "hidden" }}>
+        <SlideUp>
+          <Typography align="center" sx={{ mx: { lg: 10, md: 7, xs: 3 } }}>
+            {`
+         I'm a dedicated Frontend Developer with a passion for implementing visual elements that users 
+         see and interact with, while maintaining a perfect balance between visual appeal and functional design.
+         `}
+          </Typography>
+        </SlideUp>
+      </Box>
+
+      <ResumeBtn />
+
+      <Grid
+        container
+        spacing={2}
+        sx={{
+          alignItems: "center",
+        }}
+      >
+        <Grid
+          sx={{ display: { xs: "none", sm: "flex" }, justifyContent: "center" }}
+          size={{
+            lg: 6,
+            md: 6,
+            sm: 12,
+            xs: 12,
+          }}
+        >
+          {theme.palette.mode === "light" ? (
+            <Image src={stickerLight} alt="sticker" preload />
+          ) : (
+            <Image src={stickerDark} alt="sticker" preload />
+          )}
+        </Grid>
+        <Grid
+          size={{
+            lg: 6,
+            md: 6,
+            sm: 12,
+            xs: 12,
+          }}
+        >
+          <Box sx={{ display: "flex", justifyContent: "center" }}>
+            <HeroAccordion />
+          </Box>
+        </Grid>
+      </Grid>
+    </Box>
+  );
+};
+
+export default Hero;
