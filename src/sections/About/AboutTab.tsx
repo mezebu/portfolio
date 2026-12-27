@@ -4,7 +4,7 @@ import { useMediaQuery, useTheme } from "@mui/material";
 import { StyledTab } from "@/components/ProjectTab/styles";
 import TabPanel, { tabProps } from "@/components/ProjectTab/TabPanel";
 import TabContent from "./TabContent";
-import { fontIT, interswitch, pcccz, shieldTech } from "./data";
+import { cgm, fontIT, interswitch, pcccz, shieldTech } from "./data";
 
 const AboutTab = () => {
   const [value, setValue] = useState(0);
@@ -17,6 +17,13 @@ const AboutTab = () => {
   };
 
   const tabData = [
+    {
+      title: "Software Developer",
+      link: "@ CGM",
+      date: "(February 2025 – Present)",
+      items: cgm,
+      companyName: "CGM",
+    },
     {
       title: "Frontend Developer",
       link: "@ShieldTechub",

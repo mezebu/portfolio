@@ -11,11 +11,11 @@ import AboutTab from "./AboutTab";
 import TypographyBlock from "./TypographyBlock";
 
 const aboutText = [
-  `Hi there! I'm Henry, a passionate Frontend Developer with over three years of experience in creating websites and web applications. I have a master's degree in computing from South East Technological
+  `Hi there! I'm Henry, a passionate Frontend Developer with over four years of experience in creating websites and web applications. I have a master's degree in computing from South East Technological
   University, and I love bringing creativity and technical skills to exciting projects.`,
-  `In my recent job at Shield Tech Hub, I worked with a fantastic team to build custom 
+  `I currently work as a Software Developer at CGM, where I build and maintain C#/.NET data applications for the education sector. Before that, at Shield Tech Hub, I worked with a fantastic team to build custom 
    eCommerce websites. I used tools like Commerce.js to make online shopping easier and more 
-   enjoyable for users. Before that, at PCCCZ Nigeria Company LTD, I helped improve web pages 
+   enjoyable for users. Earlier, at PCCCZ Nigeria Company LTD, I helped improve web pages 
    using JavaScript and frameworks like Bootstrap and MUI, making them more interactive and user-friendly.`,
   `My journey in tech started at Font-IT Limited, where I managed office 
    tasks and provided administrative support, which helped me develop strong organizational 

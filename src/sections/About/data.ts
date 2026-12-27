@@ -22,6 +22,27 @@ export const data = [
   },
 ];
 
+export const cgm = [
+  {
+    content: `Develop and maintain C#/.NET data collection applications for the education sector.`,
+  },
+  {
+    content: `Diagnose and fix data collection tools when data sources change, testing results before release.`,
+  },
+  {
+    content: `Write SQL Server queries to extract, validate and segment large education datasets for internal teams and customers.`,
+  },
+  {
+    content: `Run recurring data releases, checking record counts and data quality before delivery.`,
+  },
+  {
+    content: `Automate reporting with PowerShell and Excel, turning raw data into formatted, easy-to-read workbooks.`,
+  },
+  {
+    content: `Document processes in Confluence, and track work through Jira and version control with Git and SVN.`,
+  },
+];
+
 export const shieldTech = [
   {
     content: `Collaborated with a cross-functional team utilising Agile approaches to conceptualise,design, and develop websites from the start.`,
