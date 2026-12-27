@@ -33,14 +33,23 @@ const NavBar = () => {
     <motion.div
       initial={{ opacity: 0, y: -100 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 1.1 }}
+      transition={{ duration: 0.6 }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") setIsOpen(false);
+      }}
     >
       <ElevationScroll>
         <StyledAppBar color="inherit">
           <ProgressBar />
           <StyledToolbar>
-            <StyledNavLogo variant="h5">H.</StyledNavLogo>
-            <Box sx={{ display: { xs: "none", md: "flex" } }}>
+            <StyledNavLogo component="span" variant="h5">
+              H.
+            </StyledNavLogo>
+            <Box
+              component="nav"
+              aria-label="Main"
+              sx={{ display: { xs: "none", md: "flex" } }}
+            >
               {navLinks.map(({ page, title }) => (
                 <NavLink
                   key={page}
@@ -84,7 +93,11 @@ const NavBar = () => {
       </ElevationScroll>
       <Toolbar />
       {isOpen && (
-        <Box sx={{ display: { xs: "block", md: "none" } }}>
+        <Box
+          component="nav"
+          aria-label="Main"
+          sx={{ display: { xs: "block", md: "none" } }}
+        >
           <MobileMenu onNavigate={() => setIsOpen(false)} />
         </Box>
       )}

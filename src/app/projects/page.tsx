@@ -4,7 +4,11 @@ import { Box, Grid, Toolbar, Typography } from "@mui/material";
 import ProjectTab from "@/components/ProjectTab/ProjectTab";
 import { projects } from "@/data/projects";
 
-export const metadata: Metadata = { title: "Projects" };
+export const metadata: Metadata = {
+  title: "Projects",
+  description:
+    "Personal projects by Henry Ezeigwe, with live demos and source code.",
+};
 
 export default function ProjectsPage() {
   return (
@@ -29,7 +33,11 @@ export default function ProjectsPage() {
         >
           Projects
         </Typography>
-        <Typography sx={{ fontWeight: 700, letterSpacing: 3 }} variant="h6">
+        <Typography
+          component="h1"
+          sx={{ fontWeight: 700, letterSpacing: 3 }}
+          variant="h6"
+        >
           PERSONAL PROJECTS
         </Typography>
       </Box>

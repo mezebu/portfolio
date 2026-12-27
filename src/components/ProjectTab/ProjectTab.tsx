@@ -23,6 +23,7 @@ const ProjectTab = ({ project }: { project: Project }) => {
     <Box sx={{ my: 1 }}>
       <Typography
         gutterBottom
+        component="h2"
         variant="subtitle2"
         align="center"
         sx={{

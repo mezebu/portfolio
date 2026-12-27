@@ -1,17 +1,21 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { motion } from "motion/react";
+import { Box } from "@mui/material";
+import { keyframes, styled } from "@mui/material/styles";
 
-/** Slides its children up into view. Wrap in `overflow: hidden` to mask them. */
-const SlideUp = ({ children }: { children: ReactNode }) => (
-  <motion.div
-    initial={{ y: "100%" }}
-    animate={{ y: 0 }}
-    transition={{ duration: 1, delay: 1 }}
-  >
-    {children}
-  </motion.div>
-);
+const slideUp = keyframes({
+  from: { transform: "translateY(100%)" },
+  to: { transform: "none" },
+});
+
+/**
+ * Slides its children up into view. Wrap in `overflow: hidden` to mask them.
+ * Plain CSS, so it starts with the first paint instead of waiting for React.
+ */
+const SlideUp = styled(Box)({
+  display: "block",
+  animation: `${slideUp} 0.6s ease-out`,
+  "@media (prefers-reduced-motion: reduce)": { animation: "none" },
+}) as typeof Box;
 
 export default SlideUp;

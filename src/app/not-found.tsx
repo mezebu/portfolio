@@ -23,6 +23,7 @@ export default function NotFound() {
 
       <Box sx={{ my: 2 }}>
         <Typography
+          component="h1"
           variant="h6"
           sx={{ fontWeight: 600 }}
           align="center"

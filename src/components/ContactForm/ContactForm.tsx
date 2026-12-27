@@ -51,6 +51,7 @@ const ContactForm = () => {
         label="Name"
         type="text"
         name="user_name"
+        autoComplete="name"
         variant="outlined"
         fullWidth
         margin="dense"
@@ -70,6 +71,7 @@ const ContactForm = () => {
         label="Email"
         type="email"
         name="user_email"
+        autoComplete="email"
         variant="outlined"
         fullWidth
         margin="dense"
@@ -101,7 +103,14 @@ const ContactForm = () => {
         variant="contained"
         type="submit"
         disabled={isSending}
-        sx={{ width: "100%", p: 2, fontSize: 15 }}
+        sx={{
+          width: "100%",
+          p: 2,
+          fontSize: 15,
+          // The main colour is too pale behind white text
+          bgcolor: (theme) =>
+            theme.palette.mode === "light" ? "primary.dark" : "primary.main",
+        }}
         disableElevation
         endIcon={<ArrowOutwardIcon />}
       >

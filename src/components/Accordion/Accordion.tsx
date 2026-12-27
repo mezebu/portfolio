@@ -1,9 +1,16 @@
-import { Box, Collapse, Container, Typography } from "@mui/material";
+import { useId } from "react";
+import {
+  Box,
+  ButtonBase,
+  Collapse,
+  Container,
+  Typography,
+} from "@mui/material";
 import RemoveRoundedIcon from "@mui/icons-material/RemoveRounded";
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
 
 import { StyledAccordion } from "./styles";
-import { FlexAlignCenter, FlexSpaceBtween } from "@/styles/globalStyles";
+import { FlexAlignCenter } from "@/styles/globalStyles";
 
 interface AccordionProps {
   pos: number;
@@ -20,33 +27,56 @@ const Accordion = ({
   selected,
   setSelected,
 }: AccordionProps) => {
-  const handleSelect = () => {
-    setSelected(selected ? null : pos);
-  };
+  const id = useId();
 
   return (
-    <StyledAccordion sx={{ py: { xs: 4, md: 5 } }} onClick={handleSelect}>
-      <FlexSpaceBtween>
-        <FlexAlignCenter>
-          <Box sx={{ mr: 4 }}>
-            <Typography sx={{ fontWeight: 600 }} variant="subtitle1">
+    <StyledAccordion>
+      <Typography component="h4" variant="inherit">
+        <ButtonBase
+          id={`${id}-header`}
+          aria-expanded={selected}
+          aria-controls={selected ? `${id}-content` : undefined}
+          onClick={() => setSelected(selected ? null : pos)}
+          disableRipple
+          sx={{
+            width: "100%",
+            py: { xs: 4, md: 5 },
+            justifyContent: "space-between",
+            textAlign: "left",
+            font: "inherit",
+            "&.Mui-focusVisible": {
+              outline: "2px solid currentColor",
+              outlineOffset: 4,
+            },
+          }}
+        >
+          <FlexAlignCenter component="span">
+            <Typography
+              component="span"
+              sx={{ fontWeight: 600, mr: 4 }}
+              variant="subtitle1"
+            >
               {pos}
             </Typography>
-          </Box>
-          <Box>
             <Typography
+              component="span"
               sx={{ fontWeight: 600, letterSpacing: 3 }}
               variant="button"
             >
               {title}
             </Typography>
-          </Box>
-        </FlexAlignCenter>
-        <Box>{selected ? <RemoveRoundedIcon /> : <AddRoundedIcon />}</Box>
-      </FlexSpaceBtween>
+          </FlexAlignCenter>
+          {selected ? <RemoveRoundedIcon /> : <AddRoundedIcon />}
+        </ButtonBase>
+      </Typography>
 
       <Collapse in={selected} timeout={500} unmountOnExit>
-        <Box sx={{ py: 2, pl: { xs: 3, sm: 2.5 } }}>
+        <Box
+          id={`${id}-content`}
+          role="region"
+          aria-labelledby={`${id}-header`}
+          sx={{ pb: { xs: 4, md: 5 }, pl: { xs: 3, sm: 2.5 } }}
+        >
           <Container maxWidth="lg">
             <Typography sx={{ fontWeight: 500 }} variant="body2">
               {content}

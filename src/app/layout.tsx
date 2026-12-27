@@ -4,6 +4,7 @@ import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import { ToastContainer } from "react-toastify";
 
 import Layout from "@/components/Layout/Layout";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/data/site";
 import ThemeRegistry from "@/theme/ThemeRegistry";
 import { initialThemeScript } from "@/theme/initialThemeScript";
 import { palettes } from "@/theme/palettes";
@@ -18,11 +19,34 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Henry Ezeigwe | Portfolio",
+    default: "Henry Ezeigwe | Software Developer",
     template: "Henry Ezeigwe | %s",
   },
+  description: SITE_DESCRIPTION,
+  // "./" is each page's own address
+  alternates: { canonical: "./" },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "en_IE",
+    url: "./",
+  },
+  twitter: { card: "summary_large_image" },
   icons: "/hlogo.svg",
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: SITE_NAME,
+  jobTitle: "Software Developer",
+  url: SITE_URL,
+  sameAs: [
+    "https://github.com/mezebu",
+    "https://www.linkedin.com/in/henry-ezeigwe",
+  ],
 };
 
 export const viewport: Viewport = {
@@ -36,6 +60,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: initialThemeScript }} />
       </head>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <AppRouterCacheProvider>
           <ThemeRegistry>
             <Layout>{children}</Layout>

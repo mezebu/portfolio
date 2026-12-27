@@ -5,39 +5,23 @@ import SpeedDialAction from "@mui/material/SpeedDialAction";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import PublicIcon from "@mui/icons-material/Public";
 import type { Project } from "@/data/projects";
-import { StyledLink } from "./styles";
 
 export default function BasicSpeedDial({
   title,
   code,
   link,
 }: Pick<Project, "title" | "code" | "link">) {
+  const newTab = { target: "_blank", rel: "noopener noreferrer" };
   const actions = [
     {
-      icon: (
-        <StyledLink
-          href={link}
-          rel="noopener noreferrer"
-          target="_blank"
-          color="inherit"
-        >
-          <PublicIcon />
-        </StyledLink>
-      ),
       name: "Live",
+      icon: <PublicIcon />,
+      linkProps: { href: link, ...newTab },
     },
     {
-      icon: (
-        <StyledLink
-          href={code}
-          rel="noopener noreferrer"
-          target="_blank"
-          color="inherit"
-        >
-          <GitHubIcon />
-        </StyledLink>
-      ),
       name: "Code",
+      icon: <GitHubIcon />,
+      linkProps: { href: code, ...newTab },
     },
   ];
 
@@ -48,11 +32,14 @@ export default function BasicSpeedDial({
         sx={{ position: "absolute", bottom: 16, right: 16 }}
         icon={<SpeedDialIcon />}
       >
-        {actions.map(({ name, icon }) => (
+        {actions.map(({ name, icon, linkProps }) => (
           <SpeedDialAction
             key={name}
             icon={icon}
-            slotProps={{ tooltip: { title: name } }}
+            slotProps={{
+              tooltip: { title: name },
+              fab: linkProps,
+            }}
           />
         ))}
       </SpeedDial>

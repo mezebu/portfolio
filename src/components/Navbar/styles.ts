@@ -27,7 +27,7 @@ export const StyledToolbar = styled(Toolbar)({
 export const StyledNavLogo = styled(Typography)({
   fontFamily: "var(--font-montserrat), sans-serif",
   fontWeight: 800,
-});
+}) as typeof Typography; // keeps the component prop
 
 export const NavLink = styled(Link)(({ theme }) => ({
   color:
@@ -64,6 +64,9 @@ export const NavLink = styled(Link)(({ theme }) => ({
     width: "100%",
   },
   "&.active": {
-    color: theme.palette.primary.light,
+    color:
+      theme.palette.mode === "light"
+        ? theme.palette.primary.dark
+        : theme.palette.primary.light,
   },
 }));

@@ -14,7 +14,7 @@ export const StyledTab = styled(Tab)(({ theme }) => ({
     borderRadius: theme.shape.borderRadius,
     color:
       theme.palette.mode === "light"
-        ? theme.palette.primary.dark
+        ? theme.palette.text.primary
         : theme.palette.common.white,
   },
 }));

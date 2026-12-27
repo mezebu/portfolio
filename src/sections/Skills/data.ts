@@ -2,8 +2,16 @@
 import { react, css, htmlIcon, javaScript, mui, git, nextJs, vscode, framerIcon, nodejs, mongodb, typescript, csharp, dotnet, sqlServer } from "@/assets";
 
 export const data = [
-  { title: "HTML", icon: htmlIcon },
-  { title: "CSS", icon: css },
+  {
+    title: "HTML",
+    icon: htmlIcon,
+    link: "https://developer.mozilla.org/docs/Web/HTML",
+  },
+  {
+    title: "CSS",
+    icon: css,
+    link: "https://developer.mozilla.org/docs/Web/CSS",
+  },
   {
     title: "Javascript",
     icon: javaScript,

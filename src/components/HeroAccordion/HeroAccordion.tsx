@@ -8,16 +8,16 @@ import AnimateDivider from "@/components/FramerAnimations/AnimateDivider";
 
 const HeroAccordion = () => {
   return (
-    <List sx={{ width: "100%", maxWidth: 500, py: 5 }}>
-      <AnimateDivider delay={1.8}>
+    <List component="div" sx={{ width: "100%", maxWidth: 500, py: 5 }}>
+      <AnimateDivider delay={0.3}>
         <StyledDivider />
       </AnimateDivider>
 
-      <ListItem sx={{ py: 3 }}>
+      <ListItem component="div" sx={{ py: 3 }}>
         <ListItemAvatar sx={{ width: 56, flexShrink: 0 }}>
           <Image
             src={computer}
-            alt="ecommerce-illustration"
+            alt=""
             sizes="56px"
             style={{ width: "100%", height: "auto" }}
           />
@@ -32,6 +32,7 @@ const HeroAccordion = () => {
         <ListItemText
           primary={
             <Typography
+              component="span"
               variant="h5"
               sx={{
                 fontWeight: 700,
@@ -42,14 +43,14 @@ const HeroAccordion = () => {
           }
         />
       </ListItem>
-      <AnimateDivider delay={2.2}>
+      <AnimateDivider delay={0.5}>
         <StyledDivider />
       </AnimateDivider>
-      <ListItem sx={{ py: 3 }}>
+      <ListItem component="div" sx={{ py: 3 }}>
         <ListItemAvatar sx={{ width: 56, flexShrink: 0 }}>
           <Image
             src={iphone}
-            alt="ecommerce-illustration"
+            alt=""
             sizes="56px"
             style={{ width: "100%", height: "auto" }}
           />
@@ -65,6 +66,7 @@ const HeroAccordion = () => {
         <ListItemText
           primary={
             <Typography
+              component="span"
               variant="h5"
               sx={{
                 fontWeight: 700,

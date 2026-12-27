@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, type ReactNode } from "react";
+import { MotionConfig } from "motion/react";
 import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider } from "@mui/material/styles";
 import themes from "./themes";
@@ -21,7 +22,7 @@ const ThemeRegistry = ({ children }: { children: ReactNode }) => {
   return (
     <ThemeProvider theme={themes[selectedTheme]}>
       <CssBaseline />
-      {children}
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </ThemeProvider>
   );
 };

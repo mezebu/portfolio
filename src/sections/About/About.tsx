@@ -61,6 +61,7 @@ const About = () => {
 
             <Box sx={{ mt: 5 }}>
               <Typography
+                component="h3"
                 sx={{ fontSize: 14, letterSpacing: 2, fontWeight: 700, py: 4 }}
               >
                 WHERE I HAVE WORKED
@@ -70,6 +71,7 @@ const About = () => {
           </Box>
           <Box sx={{ mt: 3 }}>
             <Typography
+              component="h3"
               sx={{ fontSize: 14, letterSpacing: 2, fontWeight: 700, py: 4 }}
             >
               SERVICES I PROVIDE

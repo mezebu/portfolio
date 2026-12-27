@@ -3,6 +3,13 @@
 import { Box, Fab, Fade, useScrollTrigger } from "@mui/material";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 
+const scrollToTop = () => {
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+  window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+};
+
 const ScrollToTop = () => {
   const trigger = useScrollTrigger({ disableHysteresis: true, threshold: 100 });
 
@@ -13,7 +20,7 @@ const ScrollToTop = () => {
           size="small"
           color="primary"
           aria-label="scroll back to top"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          onClick={scrollToTop}
         >
           <KeyboardArrowUpIcon />
         </Fab>

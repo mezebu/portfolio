@@ -9,16 +9,10 @@ export const FlexCenter = styled(Box)({
   justifyContent: "center",
 });
 
-export const FlexSpaceBtween = styled(Box)({
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "space-between",
-});
-
 export const FlexAlignCenter = styled(Box)({
   display: "flex",
   alignItems: "center",
-});
+}) as typeof Box; // keeps the component prop
 
 export const FlexJustifyCenter = styled(Box)({
   display: "flex",

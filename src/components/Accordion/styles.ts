@@ -8,7 +8,6 @@ export const StyledAccordion = styled(Box)(({ theme }) => ({
   borderBottom: `1px solid ${
     theme.palette.mode === "light" ? "#000" : theme.palette.divider
   }`,
-  cursor: "pointer",
   "&:not(:last-child)": {
     borderBottom: 0,
   },

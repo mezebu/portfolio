@@ -4,7 +4,11 @@ import { Box, Grid, Toolbar, Typography } from "@mui/material";
 import ContactForm from "@/components/ContactForm/ContactForm";
 import Socials from "@/components/Socials/Socials";
 
-export const metadata: Metadata = { title: "Contact Me" };
+export const metadata: Metadata = {
+  title: "Contact Me",
+  description:
+    "Get in touch with Henry Ezeigwe, Software Developer, by contact form, email, GitHub or LinkedIn.",
+};
 
 export default function ContactPage() {
   return (
@@ -29,7 +33,11 @@ export default function ContactPage() {
         >
           Get In Touch
         </Typography>
-        <Typography sx={{ fontWeight: 700, letterSpacing: 2 }} variant="h6">
+        <Typography
+          component="h1"
+          sx={{ fontWeight: 700, letterSpacing: 2 }}
+          variant="h6"
+        >
           {"I'D"} LOVE TO COLLABORATE
         </Typography>
       </Box>

@@ -67,6 +67,7 @@ const Works = () => {
                 </Typography>
                 <Typography
                   gutterBottom
+                  component="h3"
                   variant="h6"
                   sx={{
                     fontWeight: 600,

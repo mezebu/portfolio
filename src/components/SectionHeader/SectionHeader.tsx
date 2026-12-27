@@ -18,7 +18,11 @@ const SectionHeader = ({ title, subTitle }: SectionHeaderProps) => {
       >
         {subTitle}
       </Typography>
-      <Typography sx={{ fontWeight: 700, letterSpacing: 3 }} variant="h6">
+      <Typography
+        component="h2"
+        sx={{ fontWeight: 700, letterSpacing: 3 }}
+        variant="h6"
+      >
         {title}
       </Typography>
     </Box>

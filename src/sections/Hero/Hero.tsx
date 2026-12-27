@@ -15,20 +15,16 @@ const Hero = () => {
   const theme = useTheme();
   return (
     <Box>
-      <Box sx={{ overflow: "hidden" }}>
-        <SlideUp>
-          <StyledBigHeading variant="h1" align="center">
-            WEB APPS IN FRONT, SOLID DATA{" "}
-          </StyledBigHeading>
-        </SlideUp>
-      </Box>
-      <Box sx={{ overflow: "hidden" }}>
-        <SlideUp>
-          <StyledBigHeading variant="h1" align="center">
+      <StyledBigHeading variant="h1" align="center">
+        <Box component="span" sx={{ display: "block", overflow: "hidden" }}>
+          <SlideUp component="span">WEB APPS IN FRONT, SOLID DATA </SlideUp>
+        </Box>
+        <Box component="span" sx={{ display: "block", overflow: "hidden" }}>
+          <SlideUp component="span">
             <StampedWord>BEHIND</StampedWord>
-          </StyledBigHeading>
-        </SlideUp>
-      </Box>
+          </SlideUp>
+        </Box>
+      </StyledBigHeading>
       <Box sx={{ overflow: "hidden" }}>
         <SlideUp>
           <Typography align="center" sx={{ mx: { lg: 10, md: 7, xs: 3 } }}>
@@ -57,9 +53,17 @@ const Hero = () => {
           }}
         >
           {theme.palette.mode === "light" ? (
-            <Image src={stickerLight} alt="sticker" preload />
+            <Image
+              src={stickerLight}
+              alt="Software Developer, established 2020"
+              preload
+            />
           ) : (
-            <Image src={stickerDark} alt="sticker" preload />
+            <Image
+              src={stickerDark}
+              alt="Software Developer, established 2020"
+              preload
+            />
           )}
         </Grid>
         <Grid
