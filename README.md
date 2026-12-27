@@ -1,56 +1,72 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Henry Ezeigwe | Portfolio
 
-## My Portfolio Website
+My personal portfolio: who I am, where I have worked, the tools I use and some of the projects I have built.
 
-Welcome to my portfolio website! This website was built using React.js and Next.js, with additional libraries including Framer Motion and Material-UI. The website showcases my skills, projects, and experience as a software developer.
+**Live site:** https://my-portfolio-henry-ezeigwes-projects.vercel.app
 
 ## Features
 
-- Dark mode toggle: The website includes a dark mode toggle that allows users to switch between light and dark mode.
-- Responsive design: The website is designed to be fully responsive and accessible on a range of devices and screen sizes.
-- Animated transitions: Framer Motion is used to create smooth animated transitions and effects throughout the website.
-- Material design components: Material-UI is used to implement a range of pre-built UI components with a consistent and polished look and feel.
+- Six colour themes, including dark, remembered between visits
+- Responsive layout for phones, tablets and desktops
+- Animations with Motion
+- Contact form that sends through EmailJS, with no backend
 
-## Technologies Used
+## Built with
 
-- React.js
-- Next.js
-- Framer Motion
-- Material-UI
-- EmailJs
+- [Next.js 16](https://nextjs.org/) (App Router) and [React 19](https://react.dev/)
+- [TypeScript](https://www.typescriptlang.org/) in strict mode
+- [MUI 9](https://mui.com/material-ui/)
+- [Motion](https://motion.dev/)
+- [EmailJS](https://www.emailjs.com/)
 
-## Getting Started
+## Getting started
 
-To get started with this project, follow these steps:
+You need Node.js 20.9 or newer.
 
 ```bash
-1. Clone this repository to your local machine.
-2. Install the dependencies using npm install.
-3. Run the development server using npm run dev.
-4. Open http://localhost:3000 in your web browser to view the website.
+git clone https://github.com/mezebu/portfolio.git
+cd portfolio
+npm install
+npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-## Credits
+To send messages from the contact form, copy `.env.example` to `.env.local` and fill in your EmailJS values. The rest of the site works without them.
 
-This website was designed and developed by me. If you have any questions or feedback about the website, feel free to contact me at mezebu07@gmail.com.
+## Scripts
+
+| Command             | What it does                    |
+| ------------------- | ------------------------------- |
+| `npm run dev`       | Start the development server    |
+| `npm run build`     | Create a production build       |
+| `npm run start`     | Serve the production build      |
+| `npm run lint`      | Check the code with ESLint      |
+| `npm run typecheck` | Check the types with TypeScript |
+
+## Project structure
+
+```
+src/
+  app/         Pages and the shared layout
+  assets/      Images and icons
+  components/  Reusable components
+  data/        Navigation links and the project list
+  sections/    Home page sections and the footer
+  styles/      Shared styled components
+  theme/       Colour themes and theme storage
+```
+
+To add a project, edit `src/data/projects.ts`. Projects marked `featured` also appear on the home page.
 
 ## Deployment
 
-This website is deployed using Vercel and can be accessed at https://www.henryezeigwe.dev. Any changes pushed to the main branch of this repository will be automatically deployed to the live website.
+The site is hosted on Vercel. Pushing to `master` updates the live site, and other branches get a preview deployment.
 
-Check out [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+## Contact
+
+Questions or feedback? Email me at mezebu07@gmail.com.
 
 ## License
 
-This project is licensed under the MIT License. Feel free to use and modify this code for your own projects, but please provide attribution to the original author.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+MIT. You are welcome to use and adapt this code; please credit the original author.
