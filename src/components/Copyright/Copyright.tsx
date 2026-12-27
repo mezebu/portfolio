@@ -14,14 +14,14 @@ const Copyright = () => {
         </Link>
       </Typography>
       <Typography variant="subtitle2" align="center">
-        © 2022 - Made with{" "}
+        © {new Date().getFullYear()} - Made with{" "}
         <Link
           sx={{ textDecoration: "none" }}
           color="inherit"
           href="https://nextjs.org/"
           target="_blank"
         >
-          Nextjs
+          Next.js
         </Link>
         {" & "}
         <Link
@@ -30,7 +30,7 @@ const Copyright = () => {
           href="https://mui.com/"
           target="_blank"
         >
-          MUI v5
+          MUI
         </Link>
       </Typography>
     </Box>

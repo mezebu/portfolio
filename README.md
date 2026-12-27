@@ -36,17 +36,19 @@ To send messages from the contact form, copy `.env.example` to `.env.local` and 
 
 ## Scripts
 
-| Command             | What it does                    |
-| ------------------- | ------------------------------- |
-| `npm run dev`       | Start the development server    |
-| `npm run build`     | Create a production build       |
-| `npm run start`     | Serve the production build      |
-| `npm run lint`      | Check the code with ESLint      |
-| `npm run typecheck` | Check the types with TypeScript |
+| Command             | What it does                         |
+| ------------------- | ------------------------------------ |
+| `npm run dev`       | Start the development server         |
+| `npm run build`     | Create a production build            |
+| `npm run start`     | Serve the production build           |
+| `npm run lint`      | Check the code with ESLint           |
+| `npm test`          | Build the site and test it in Chrome |
+| `npm run typecheck` | Check the types with TypeScript      |
 
 ## Project structure
 
 ```
+tests/         Browser tests
 src/
   app/         Pages and the shared layout
   assets/      Images and icons
@@ -58,6 +60,12 @@ src/
 ```
 
 To add a project, edit `src/data/projects.ts`. Projects marked `featured` also appear on the home page.
+
+## Tests
+
+The tests open the built site in Chrome at desktop and phone size. They cover the pages, themes, menu, accordion and contact form. The contact form tests use a simulated email service, so nothing is sent.
+
+GitHub Actions runs lint, type checks, a build and the tests on every push.
 
 ## Deployment
 
