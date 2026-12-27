@@ -1,5 +1,4 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { v4 as uuidv4 } from "uuid";
 import { Button } from "@mui/material";
 
 import Link from "next/link";
@@ -8,17 +7,14 @@ import { StyledPaper } from "./styles";
 
 const links = [
   {
-    id: uuidv4(),
     title: "Home",
     page: "/",
   },
   {
-    id: uuidv4(),
     title: "Projects",
     page: "/projects",
   },
   {
-    id: uuidv4(),
     title: "Contact",
     page: "/contact",
   },
@@ -37,10 +33,10 @@ const MobileMenu = () => {
         }}
       >
         <StyledPaper>
-          {links.map(({ id, title, page }) => (
+          {links.map(({ title, page }) => (
             <Button
               component={Link}
-              key={id}
+              key={page}
               href={page}
               variant="text"
               sx={{

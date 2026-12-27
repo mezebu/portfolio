@@ -1,6 +1,5 @@
 import Head from "next/head";
 import { Fragment } from "react";
-import { v4 as uuidv4 } from "uuid";
 import { Box, Grid, Toolbar, Typography } from "@mui/material";
 
 import { calculator, commerce, dashboard, weather, movie } from "../src/assets";
@@ -8,7 +7,6 @@ import ProjectTab from "../src/components/ProjectTab/ProjectTab";
 
 const data = [
   {
-    id: uuidv4(),
     heading: "Movie App",
     image: movie,
     desc: `The Movies App is a dynamic web application built with ReactJS that allows users to search for movies, TV series, and actors. It features a multi-criteria search function, enabling users to find content based on various filters and sorting options. The app includes a user-friendly interface with light and dark mode theming using MUI.`,
@@ -19,7 +17,6 @@ const data = [
     link: "https://developement--euphonious-malabi-55c3be.netlify.app/",
   },
   {
-    id: uuidv4(),
     heading: "Weather App",
     image: weather,
     desc: `A simple weather app that  uses OpenWeatherMap, a third-party API that allows a user get
@@ -33,7 +30,6 @@ const data = [
     link: "https://fanciful-marshmallow-d4a254.netlify.app/",
   },
   {
-    id: uuidv4(),
     heading: "CommerceJS",
     image: commerce,
     desc: `An e-commerce app that uses Commerce JS headless SDK. It provides users with a
@@ -49,7 +45,6 @@ const data = [
     link: "https://cosmic-licorice-418a80.netlify.app/",
   },
   {
-    id: uuidv4(),
     heading: "Calculator",
     image: calculator,
     desc: `I created this Calculator using JavaScript, as well as HTML and CSS web programming. 
@@ -61,7 +56,6 @@ const data = [
     stack: "HTML, CSS, Javascript",
   },
   {
-    id: uuidv4(),
     heading: "Dashboard",
     image: dashboard,
     desc: `A simple Dashboard interface designed to provide users with a 
@@ -132,8 +126,8 @@ const works = () => {
         <Toolbar />
         <Grid container spacing={1}>
           {data.map(
-            ({ id, heading, image, desc, desc2, code, link, stack }) => (
-              <Grid key={id} item lg={6} md={6} sm={12} xs={12}>
+            ({ heading, image, desc, desc2, code, link, stack }) => (
+              <Grid key={heading} item lg={6} md={6} sm={12} xs={12}>
                 <ProjectTab
                   {...{ heading, image, desc, desc2, code, stack, link }}
                 />

@@ -3,6 +3,7 @@ import Document, { Html, Head, Main, NextScript } from "next/document";
 import createEmotionServer from "@emotion/server/create-instance";
 import themes from "../src/themes";
 import createEmotionCache from "../src/createEmotionCache";
+import { initialBackgroundScript } from "../src/themeStorage";
 
 export default class MyDocument extends Document {
   render() {
@@ -51,6 +52,8 @@ export default class MyDocument extends Document {
           />
           <meta name="emotion-insertion-point" content="" />
           {this.props.emotionStyleTags}
+          {/* Runs before first paint so a saved theme does not flash the default */}
+          <script dangerouslySetInnerHTML={{ __html: initialBackgroundScript }} />
         </Head>
         <body>
           <Main />

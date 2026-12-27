@@ -6,8 +6,8 @@ import { data } from "./data";
 const Socials = () => {
   return (
     <Grid container spacing={2}>
-      {data.map(({ id, name, link, icon }) => (
-        <Grid key={id} item xs={4} md={6}>
+      {data.map(({ name, link, icon }) => (
+        <Grid key={name} item xs={4} md={6}>
           <StyledLinks
             href={link}
             fullWidth

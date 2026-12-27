@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useState } from "react";
 import { Box, Button, InputAdornment, TextField } from "@mui/material";
 import { toast } from "react-toastify";
 import emailjs from "@emailjs/browser";
@@ -7,40 +7,42 @@ import EmailRoundedIcon from "@mui/icons-material/EmailRounded";
 import ArrowOutwardIcon from "@mui/icons-material/ArrowOutward";
 
 const ContactForm = () => {
-  const form = useRef();
+  const [isSending, setIsSending] = useState(false);
 
-  const sendEmail = (e) => {
+  const sendEmail = async (e) => {
     e.preventDefault();
+    if (isSending) return;
 
-    emailjs
-      .sendForm(
+    const form = e.currentTarget;
+    setIsSending(true);
+
+    try {
+      await emailjs.sendForm(
         process.env.NEXT_PUBLIC_SERVICE_ID,
         process.env.NEXT_PUBLIC_TEMPLETE_ID,
-        form.current,
+        form,
         process.env.NEXT_PUBLIC_USER_ID
-      )
-      .then(
-        (result) => {
-          console.log(result.text);
-          toast.success("Message sent successfully", {
-            position: toast.POSITION.BOTTOM_RIGHT,
-          });
-        },
-        (error) => {
-          console.log(error.text);
-          toast.error(
-            "There was an error sending your message, please try again later",
-            { position: toast.POSITION.BOTTOM_RIGHT }
-          );
-        }
       );
-    e.target.reset();
+      // Only clear the form once the message has actually been sent
+      form.reset();
+      toast.success("Message sent successfully", {
+        position: toast.POSITION.BOTTOM_RIGHT,
+      });
+    } catch (error) {
+      console.error("Contact form failed to send:", error?.text ?? error);
+      toast.error(
+        "There was an error sending your message, please try again later",
+        { position: toast.POSITION.BOTTOM_RIGHT }
+      );
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
-    <Box component="form" ref={form} onSubmit={sendEmail}>
+    <Box component="form" onSubmit={sendEmail}>
       <TextField
-        id="input-with-icon-textfield"
+        id="contact-name"
         label="Name"
         type="text"
         name="user_name"
@@ -57,7 +59,7 @@ const ContactForm = () => {
         }}
       />
       <TextField
-        id="input-with-icon-textfield"
+        id="contact-email"
         label="Email"
         type="email"
         name="user_email"
@@ -74,7 +76,7 @@ const ContactForm = () => {
         }}
       />
       <TextField
-        id="filled-multiline-static"
+        id="contact-message"
         label="Message"
         type="text"
         name="message"
@@ -89,11 +91,12 @@ const ContactForm = () => {
       <Button
         variant="contained"
         type="submit"
+        disabled={isSending}
         sx={{ width: "100%", p: 2, fontSize: 15 }}
         disableElevation
         endIcon={<ArrowOutwardIcon />}
       >
-        Send
+        {isSending ? "Sending..." : "Send"}
       </Button>
     </Box>
   );

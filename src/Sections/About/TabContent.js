@@ -15,8 +15,8 @@ const TabContent = ({ title, link, date, items }) => (
       {date}
     </Typography>
     <Box sx={{ mt: 2 }}>
-      {items.map(({ id, content }) => (
-        <StyledIcon key={id}>
+      {items.map(({ content }) => (
+        <StyledIcon key={content}>
           <ArrowRightRoundedIcon color="primary" />
           <Typography>{content}</Typography>
         </StyledIcon>

@@ -66,9 +66,9 @@ const About = () => {
               companies and individuals in developing engaging and user-friendly
               websites...
             </Typography>
-            {data.map(({ id, pos, title, content }) => (
+            {data.map(({ pos, title, content }) => (
               <Accordion
-                key={id}
+                key={title}
                 title={title}
                 content={content}
                 pos={pos}

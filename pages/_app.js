@@ -16,6 +16,7 @@ import Layout from "../src/components/Layout/Layout";
 import ThemeContext from "../src/ThemeContext";
 import themes from "../src/themes";
 import createEmotionCache from "../src/createEmotionCache";
+import { getSavedTheme, saveTheme, clearInitialBackground } from "../src/themeStorage";
 
 // Client-side cache, shared for the whole session of the user in the browsers.
 const clientSideEmotionCache = createEmotionCache();
@@ -31,16 +32,18 @@ export default function MyApp({ Component, emotionCache = clientSideEmotionCache
   // Update 'selectedTheme' to new value and store in 'localStorage'
   const handleThemeChange = (newTheme) => {
     setSelectedTheme(newTheme);
-    localStorage.setItem("selectedTheme", newTheme);
+    saveTheme(newTheme);
   };
 
   // Retrieve previously selected theme from 'localStorage' and set as current value
   useEffect(() => {
-    const savedTheme = localStorage.getItem("selectedTheme");
-    if (savedTheme) {
-      setSelectedTheme(savedTheme);
-    }
+    setSelectedTheme(getSavedTheme());
   }, []);
+
+  // Once the saved theme is on screen, drop the background set in _document
+  useEffect(() => {
+    if (selectedTheme === getSavedTheme()) clearInitialBackground();
+  }, [selectedTheme]);
 
   return (
     <React.StrictMode>

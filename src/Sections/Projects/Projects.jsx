@@ -17,8 +17,8 @@ const Works = () => {
     <Box>
       <Toolbar />
       <SectionHeader subTitle="my work" title="PERSONAL PROJECTS" />
-      {data.map(({ id, desc, title, stack, web, code, desc2, image }) => (
-        <Grid container key={id} spacing={3} sx={{ my: 2 }}>
+      {data.map(({ desc, title, stack, web, code, desc2, image }) => (
+        <Grid container key={title} spacing={3} sx={{ my: 2 }}>
           <Grid item lg={6} md={6} sm={12} xs={12}>
             <Box
               sx={{
@@ -29,7 +29,7 @@ const Works = () => {
             >
               <Image
                 src={image}
-                alt="dashbpard"
+                alt={`${title} screenshot`}
                 style={{ borderRadius: 7 }}
                 layout="responsive"
               />
@@ -76,7 +76,7 @@ const Works = () => {
                 sx={{
                   "&:hover": { color: (theme) => theme.palette.primary.light },
                 }}
-                aria-label="delete"
+                aria-label={`${title} source code on GitHub`}
                 href={code}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -85,7 +85,12 @@ const Works = () => {
                   <GitHubIcon />
                 </Tooltip>
               </IconButton>
-              <IconButton href={web} target="_blank" rel="noopener noreferrer">
+              <IconButton
+                aria-label={`${title} live site`}
+                href={web}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <Tooltip title="External Link">
                   <LaunchIcon
                     sx={{

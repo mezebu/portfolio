@@ -40,8 +40,8 @@ const NavBar = ({ children }) => {
           <StyledToolbar>
             <StyledNavLogo variant="h5">H.</StyledNavLogo>
             <Box sx={{ display: { xs: "none", md: "flex" } }}>
-              {navLinks.map(({ id, page, title }) => (
-                <NavLink component={Link} key={id} href={page} underline="none">
+              {navLinks.map(({ page, title }) => (
+                <NavLink component={Link} key={page} href={page} underline="none">
                   {title}
                 </NavLink>
               ))}

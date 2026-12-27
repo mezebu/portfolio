@@ -7,8 +7,8 @@ import { StyledIcon, StyledImage, StyledSkill, StyledText } from "./styles";
 const Skill = () => {
   return (
     <Grid container spacing={1}>
-      {data.map(({ id, icon, title, link }) => (
-        <Grid item key={id} lg={4} md={6} sm={6} xs={6}>
+      {data.map(({ icon, title, link }) => (
+        <Grid item key={title} lg={4} md={6} sm={6} xs={6}>
           <Link
             href={link}
             target="_blank"
@@ -20,7 +20,7 @@ const Skill = () => {
             <StyledSkill>
               <StyledIcon>
                 <StyledImage>
-                  <Image src={icon} alt="react-icon" />
+                  <Image src={icon} alt="" />
                 </StyledImage>
               </StyledIcon>
               <StyledText variant="button">{title}</StyledText>
