@@ -11,7 +11,7 @@ import AboutTab from "./AboutTab";
 import TypographyBlock from "./TypographyBlock";
 
 const aboutText = [
-  `Hi there! I'm Henry, a passionate Frontend Developer with over four years of experience in creating websites and web applications. I have a master's degree in computing from South East Technological
+  `Hi there! I'm Henry, a passionate Software Developer with over four years of experience in creating websites, web applications and data tools. I have a master's degree in computing from South East Technological
   University, and I love bringing creativity and technical skills to exciting projects.`,
   `I currently work as a Software Developer at CGM, where I build and maintain C#/.NET data applications for the education sector. Before that, at Shield Tech Hub, I worked with a fantastic team to build custom 
    eCommerce websites. I used tools like Commerce.js to make online shopping easier and more 
@@ -19,7 +19,7 @@ const aboutText = [
    using JavaScript and frameworks like Bootstrap and MUI, making them more interactive and user-friendly.`,
   `My journey in tech started at Font-IT Limited, where I managed office 
    tasks and provided administrative support, which helped me develop strong organizational 
-   skills. Over the years, I’ve become skilled in HTML, CSS, JavaScript, React.js, Next.js, and many other technologies. I also know how to 
+   skills. Over the years, I’ve become skilled in HTML, CSS, JavaScript, React.js, Next.js, C#, .NET, SQL Server, and many other technologies. I also know how to 
    use Git for version control, AWS for cloud services, and MongoDB for databases.`,
   `During my master's program, I worked on projects like a Movie Web App and a Serverless Web API. 
    These projects helped me put my skills to the test and learn more about using ReactJS and AWS services to create efficient and scalable solutions.`,
@@ -75,7 +75,7 @@ const About = () => {
               SERVICES I PROVIDE
             </Typography>
             <Typography variant="body1" sx={{ mb: 5 }}>
-              I offer a variety of services as a frontend developer to assist
+              I offer a variety of services as a software developer to assist
               companies and individuals in developing engaging and user-friendly
               websites...
             </Typography>

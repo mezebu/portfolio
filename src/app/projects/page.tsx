@@ -39,7 +39,7 @@ export default function ProjectsPage() {
         In my spare time, I enjoy creating personal projects that give me the
         opportunity to experiment with new technologies and programming
         languages, which helps improve my skills and stay up-to-date with the
-        latest trends in frontend development.
+        latest trends in software development.
       </Typography>
 
       <Typography variant="body1" gutterBottom>
@@ -49,7 +49,7 @@ export default function ProjectsPage() {
       </Typography>
 
       <Typography variant="body1" gutterBottom>
-        Overall, building personal projects as a frontend developer can be a
+        Overall, building personal projects as a software developer can be a
         rewarding experience that helps me improve my skills, build my
         portfolio, and solve real-world problems. It is also a fun and creative
         way I explore my interests and passions while learning new things. Here

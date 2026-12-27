@@ -20,3 +20,7 @@ export { default as nodejs } from "./icons8-nodejs.svg";
 export { default as mongodb } from "./mongodb.svg";
 export { default as typescript } from "./typescript.png";
 export { default as movie } from "./movie-app.png";
+export { default as csharp } from "./csharp.svg";
+export { default as dotnet } from "./dotnet.svg";
+export { default as sqlServer } from "./sql-server.svg";
+export { default as wornTexture } from "./worn-texture.svg";

@@ -1,5 +1,5 @@
 // prettier-ignore
-import { react, css, htmlIcon, javaScript, mui, git, nextJs, vscode, framerIcon, nodejs, mongodb, typescript } from "@/assets";
+import { react, css, htmlIcon, javaScript, mui, git, nextJs, vscode, framerIcon, nodejs, mongodb, typescript, csharp, dotnet, sqlServer } from "@/assets";
 
 export const data = [
   { title: "HTML", icon: htmlIcon },
@@ -15,6 +15,17 @@ export const data = [
     title: "Node Js",
     icon: nodejs,
     link: "https://nodejs.org/en",
+  },
+  {
+    title: "C#",
+    icon: csharp,
+    link: "https://learn.microsoft.com/dotnet/csharp/",
+  },
+  { title: ".NET", icon: dotnet, link: "https://dotnet.microsoft.com/" },
+  {
+    title: "SQL Server",
+    icon: sqlServer,
+    link: "https://www.microsoft.com/sql-server",
   },
   { title: "Git", icon: git, link: "https://git-scm.com/" },
   {

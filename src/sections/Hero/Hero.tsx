@@ -4,7 +4,7 @@ import { Box, Grid, Typography, useTheme } from "@mui/material";
 import Image from "next/image";
 
 import { stickerDark, stickerLight } from "@/assets";
-import { StyledBigHeading } from "./styles";
+import { StampedWord, StyledBigHeading } from "./styles";
 import { FlexCenter } from "@/styles/globalStyles";
 
 import SlideUp from "@/components/FramerAnimations/SlideUp";
@@ -18,33 +18,22 @@ const Hero = () => {
       <Box sx={{ overflow: "hidden" }}>
         <SlideUp>
           <StyledBigHeading variant="h1" align="center">
-            BUILDING DIGITAL EXPERIENCES{" "}
+            WEB APPS IN FRONT, SOLID DATA{" "}
           </StyledBigHeading>
         </SlideUp>
       </Box>
       <Box sx={{ overflow: "hidden" }}>
         <SlideUp>
-          <StyledBigHeading
-            variant="h1"
-            align="center"
-            sx={{
-              color: (theme) =>
-                theme.palette.mode === "light"
-                  ? theme.palette.primary.dark
-                  : theme.palette.secondary.light,
-            }}
-          >
-            CREATIVELY
+          <StyledBigHeading variant="h1" align="center">
+            <StampedWord>BEHIND</StampedWord>
           </StyledBigHeading>
         </SlideUp>
       </Box>
       <Box sx={{ overflow: "hidden" }}>
         <SlideUp>
           <Typography align="center" sx={{ mx: { lg: 10, md: 7, xs: 3 } }}>
-            {`
-         I'm a dedicated Frontend Developer with a passion for implementing visual elements that users 
-         see and interact with, while maintaining a perfect balance between visual appeal and functional design.
-         `}
+            I&apos;m a Software Developer who enjoys building clean,
+            user-friendly interfaces and the data applications that power them.
           </Typography>
         </SlideUp>
       </Box>
