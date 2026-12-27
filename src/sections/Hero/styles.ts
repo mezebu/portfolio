@@ -10,8 +10,6 @@ export const StyledBigHeading = styled(Typography)({
 // Same colours as the stamp image, with its scratches cut out of the letters
 export const StampedWord = styled("span")(({ theme }) => ({
   display: "inline-block",
-  fontWeight: 900,
-  letterSpacing: "0.02em",
   color: theme.palette.mode === "light" ? "#00a79c" : "#556cd6",
   maskImage: `url("${wornTexture.src}")`,
   maskSize: "100% 100%",
