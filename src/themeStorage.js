@@ -3,22 +3,33 @@ import themes from "./themes";
 const STORAGE_KEY = "selectedTheme";
 const STYLE_ID = "initial-theme-background";
 
-// localStorage can throw when the browser blocks site data
+const listeners = new Set();
+// Used when the browser blocks site data and localStorage throws
+let fallbackTheme = "default";
+
 export const getSavedTheme = () => {
+  let saved = fallbackTheme;
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    return Object.hasOwn(themes, saved) ? saved : "default";
-  } catch {
-    return "default";
-  }
+    saved = localStorage.getItem(STORAGE_KEY) ?? fallbackTheme;
+  } catch {}
+  return Object.hasOwn(themes, saved) ? saved : "default";
 };
 
 export const saveTheme = (name) => {
+  fallbackTheme = name;
   try {
     localStorage.setItem(STORAGE_KEY, name);
-  } catch {
-    // The theme still applies for this visit
-  }
+  } catch {}
+  listeners.forEach((listener) => listener());
+};
+
+export const subscribeToTheme = (listener) => {
+  listeners.add(listener);
+  window.addEventListener("storage", listener);
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener("storage", listener);
+  };
 };
 
 export const clearInitialBackground = () => {

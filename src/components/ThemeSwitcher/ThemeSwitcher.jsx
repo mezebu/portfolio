@@ -23,9 +23,7 @@ const ThemeSwitcher = ({ openThemeMenu, handleClose, open }) => {
   return (
     <StyledMenu
       id="demo-customized-menu"
-      MenuListProps={{
-        "aria-labelledby": "demo-customized-button",
-      }}
+      slotProps={{ list: { "aria-labelledby": "demo-customized-button" } }}
       anchorEl={openThemeMenu}
       open={open}
       onClose={handleClose}
@@ -37,7 +35,14 @@ const ThemeSwitcher = ({ openThemeMenu, handleClose, open }) => {
 
       <Grid container>
         {items.map(({ name, mode }) => (
-          <Grid item key={mode} lg={6} md={6} sm={6} xs={6}>
+          <Grid
+            key={mode}
+            size={{
+              lg: 6,
+              md: 6,
+              sm: 6,
+              xs: 6
+            }}>
             <StyledMenuContainer>
               <MenuItem
                 sx={{

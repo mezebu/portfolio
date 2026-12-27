@@ -1,5 +1,5 @@
 import React from "react";
-import { motion, useScroll, useSpring } from "framer-motion";
+import { motion, useScroll, useSpring } from "motion/react";
 
 import { StyledProgressBar } from "./styles";
 

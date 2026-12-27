@@ -13,7 +13,7 @@ const Layout = ({ children }) => {
       <Toolbar />
       <Container maxWidth="lg">
         <main>{children}</main>
-        <ScrollToTop {...children}>
+        <ScrollToTop>
           <Fab size="small" color="primary" aria-label="scroll back to top">
             <KeyboardArrowUpIcon />
           </Fab>

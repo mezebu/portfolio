@@ -12,7 +12,11 @@ const SkillsSection = () => {
       <SectionHeader subTitle="skills" title="PROGRAMMING LANGUAGES & TOOLS" />
 
       <Grid container>
-        <Grid item lg={10} md={10}>
+        <Grid
+          size={{
+            lg: 10,
+            md: 10
+          }}>
           <Box sx={{ mb: 7 }}>
             <Typography sx={{ mb: 2 }} variant="body1" gutterBottom>
               The nature of my project may influence the web stack I employ in
@@ -43,7 +47,12 @@ const SkillsSection = () => {
           </Box>
           <Skill />
         </Grid>
-        <Grid item lg={2} md={2} sx={{ display: { xs: "none", md: "block" } }}>
+        <Grid
+          sx={{ display: { xs: "none", md: "block" } }}
+          size={{
+            lg: 2,
+            md: 2
+          }}>
           <SideTitleText title="TOOLS" color="#82C3EC" />
         </Grid>
       </Grid>

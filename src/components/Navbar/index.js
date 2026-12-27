@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { IconButton, Toolbar, Tooltip, CssBaseline, Box } from "@mui/material";
 import { Squash as Hamburger } from "hamburger-react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import Brightness4RoundedIcon from "@mui/icons-material/Brightness4Rounded";
 
 import { StyledAppBar, StyledNavLogo } from "./styles";
@@ -14,7 +14,7 @@ import MobileMenu from "../MobileMenu/MobileMenu";
 import ElevationScroll from "./ElevationScroll";
 import Link from "../../Link";
 
-const NavBar = ({ children }) => {
+const NavBar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [openThemeMenu, setOpenThemeMenu] = useState(null);
   const open = Boolean(openThemeMenu);
@@ -34,7 +34,7 @@ const NavBar = ({ children }) => {
       transition={{ duration: 1.1 }}
     >
       <CssBaseline />
-      <ElevationScroll {...children}>
+      <ElevationScroll>
         <StyledAppBar color="inherit">
           <ProgressBar />
           <StyledToolbar>

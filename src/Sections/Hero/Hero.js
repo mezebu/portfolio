@@ -1,5 +1,5 @@
 import { Box, Grid, Typography, useTheme } from "@mui/material";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import Image from "next/image";
 
 import { stickerDark, stickerLight } from "../../assets";
@@ -61,22 +61,30 @@ const Hero = () => {
 
       <ResumeBtn />
 
-      <Grid container spacing={2} alignItems="center">
+      <Grid container spacing={2} sx={{
+        alignItems: "center"
+      }}>
         <Grid
-          item
-          lg={6}
-          md={6}
-          sm={12}
-          xs={12}
           sx={{ display: { xs: "none", sm: "flex" }, justifyContent: "center" }}
-        >
+          size={{
+            lg: 6,
+            md: 6,
+            sm: 12,
+            xs: 12
+          }}>
           {theme.palette.mode === "light" ? (
-            <Image src={stickerLight} alt="sticker" priority={true} />
+            <Image src={stickerLight} alt="sticker" preload />
           ) : (
-            <Image src={stickerDark} alt="sticker" priority={true} />
+            <Image src={stickerDark} alt="sticker" preload />
           )}
         </Grid>
-        <Grid item lg={6} md={6} sm={12} xs={12}>
+        <Grid
+          size={{
+            lg: 6,
+            md: 6,
+            sm: 12,
+            xs: 12
+          }}>
           <Box sx={{ display: "flex", justifyContent: "center" }}>
             <HeroAccordion />
           </Box>

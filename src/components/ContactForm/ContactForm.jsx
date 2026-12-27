@@ -21,18 +21,18 @@ const ContactForm = () => {
         process.env.NEXT_PUBLIC_SERVICE_ID,
         process.env.NEXT_PUBLIC_TEMPLETE_ID,
         form,
-        process.env.NEXT_PUBLIC_USER_ID
+        { publicKey: process.env.NEXT_PUBLIC_USER_ID }
       );
       // Only clear the form once the message has actually been sent
       form.reset();
       toast.success("Message sent successfully", {
-        position: toast.POSITION.BOTTOM_RIGHT,
+        position: "bottom-right",
       });
     } catch (error) {
       console.error("Contact form failed to send:", error?.text ?? error);
       toast.error(
         "There was an error sending your message, please try again later",
-        { position: toast.POSITION.BOTTOM_RIGHT }
+        { position: "bottom-right" }
       );
     } finally {
       setIsSending(false);
@@ -50,12 +50,14 @@ const ContactForm = () => {
         fullWidth
         margin="dense"
         required
-        InputProps={{
+        slotProps={{
+          input: {
           endAdornment: (
             <InputAdornment position="start">
               <PersonIcon />
             </InputAdornment>
           ),
+          },
         }}
       />
       <TextField
@@ -67,12 +69,14 @@ const ContactForm = () => {
         fullWidth
         margin="dense"
         required
-        InputProps={{
+        slotProps={{
+          input: {
           endAdornment: (
             <InputAdornment position="start">
               <EmailRoundedIcon />
             </InputAdornment>
           ),
+          },
         }}
       />
       <TextField

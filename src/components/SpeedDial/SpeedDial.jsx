@@ -45,7 +45,7 @@ export default function BasicSpeedDial({ code, link }) {
         icon={<SpeedDialIcon />}
       >
         {actions.map(({ name, icon }) => (
-          <SpeedDialAction key={name} icon={icon} tooltipTitle={name} />
+          <SpeedDialAction key={name} icon={icon} slotProps={{ tooltip: { title: name } }} />
         ))}
       </SpeedDial>
     </Box>

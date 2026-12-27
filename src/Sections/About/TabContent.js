@@ -4,14 +4,18 @@ import { StyledIcon } from "./styles";
 
 const TabContent = ({ title, link, date, items }) => (
   <Box>
-    <Typography variant="body1" fontWeight={600}>
+    <Typography variant="body1" sx={{
+      fontWeight: 600
+    }}>
       {title} <Link underline="hover">{link}</Link>
     </Typography>
     <Typography
-      sx={{ fontSize: 10, letterSpacing: 2 }}
-      color="text.secondary"
       gutterBottom
-    >
+      sx={{
+        color: "text.secondary",
+        fontSize: 10,
+        letterSpacing: 2
+      }}>
       {date}
     </Typography>
     <Box sx={{ mt: 2 }}>

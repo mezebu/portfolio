@@ -29,10 +29,12 @@ const FourOhFour = () => {
             Page not found
           </Typography>
           <Typography
-            fontWeight={600}
             variant="subtitle2"
             align="center"
             gutterBottom
+            sx={{
+              fontWeight: 600
+            }}
           >
             This page {"doesn't"} exist or has been removed! <br />
             Please go back to the home page

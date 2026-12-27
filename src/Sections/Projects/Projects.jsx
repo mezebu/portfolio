@@ -5,7 +5,7 @@ import IconButton from "@mui/material/IconButton";
 import Tooltip from "@mui/material/Tooltip";
 import Toolbar from "@mui/material/Toolbar";
 import Grid from "@mui/material/Grid";
-import Image from "next/legacy/image";
+import Image from "next/image";
 import Box from "@mui/material/Box";
 
 import SectionHeader from "../../components/SectionHeader/SectionHeader";
@@ -19,7 +19,13 @@ const Works = () => {
       <SectionHeader subTitle="my work" title="PERSONAL PROJECTS" />
       {data.map(({ desc, title, stack, web, code, desc2, image }) => (
         <Grid container key={title} spacing={3} sx={{ my: 2 }}>
-          <Grid item lg={6} md={6} sm={12} xs={12}>
+          <Grid
+            size={{
+              lg: 6,
+              md: 6,
+              sm: 12,
+              xs: 12
+            }}>
             <Box
               sx={{
                 opacity: 0.8,
@@ -30,21 +36,31 @@ const Works = () => {
               <Image
                 src={image}
                 alt={`${title} screenshot`}
-                style={{ borderRadius: 7 }}
-                layout="responsive"
+                sizes="(max-width: 1200px) 100vw, 600px"
+                style={{ borderRadius: 7, width: "100%", height: "auto" }}
               />
             </Box>
           </Grid>
-          <Grid item lg={6} md={6} sm={12} xs={12}>
+          <Grid
+            size={{
+              lg: 6,
+              md: 6,
+              sm: 12,
+              xs: 12
+            }}>
             <Box>
               <Typography
-                sx={{ fontSize: 10, letterSpacing: 2 }}
-                color="text.secondary"
                 variant="button"
-              >
+                sx={{
+                  color: "text.secondary",
+                  fontSize: 10,
+                  letterSpacing: 2
+                }}>
                 Project Name
               </Typography>
-              <Typography gutterBottom variant="h6" fontWeight={600}>
+              <Typography gutterBottom variant="h6" sx={{
+                fontWeight: 600
+              }}>
                 {title}
               </Typography>
 

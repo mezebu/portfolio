@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Box, Tabs, Typography } from "@mui/material";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 import PropTypes from "prop-types";
 
 import TabPanel from "./TabPanel";
@@ -28,16 +28,16 @@ const ProjectTab = ({ heading, image, desc, desc2, code, link, stack }) => {
       <Typography
         gutterBottom
         variant="subtitle2"
-        fontWeight={600}
         align="center"
         sx={{
+          fontWeight: 600,
           opacity: 0.7,
           transition: "all 0.5s ease-in-out",
+
           "&:hover": {
             opacity: 1,
-          },
-        }}
-      >
+          }
+        }}>
         {heading}
       </Typography>
       <StyledTabContainer

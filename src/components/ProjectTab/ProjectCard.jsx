@@ -8,10 +8,10 @@ import Typography from "@mui/material/Typography";
 import SkipPreviousIcon from "@mui/icons-material/SkipPrevious";
 import PlayArrowIcon from "@mui/icons-material/PlayArrow";
 import SkipNextIcon from "@mui/icons-material/SkipNext";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 
 import { CardMedia, Grid } from "@mui/material";
-import Image from "next/legacy/image";
+import Image from "next/image";
 
 const ProjectCard = ({ image }) => {
   const theme = useTheme();
@@ -25,7 +25,7 @@ const ProjectCard = ({ image }) => {
       transition={{ duration: 0.5 }}
       sx={{ height: "100%" }}
     >
-      <Image src={image} alt="project-image" layout="responsive" priority />
+      <Image src={image} alt="project-image" sizes="(max-width: 900px) 100vw, 560px" style={{ width: "100%", height: "auto" }} />
     </Box>
   );
 };

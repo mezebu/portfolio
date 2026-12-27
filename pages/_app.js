@@ -1,44 +1,36 @@
 // Import dependencies
-import React, { useState, useEffect } from "react";
-import PropTypes from "prop-types";
+import React, { useEffect, useSyncExternalStore } from "react";
 import Head from "next/head";
 import { useRouter } from "next/router";
-import { CacheProvider } from "@emotion/react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AppCacheProvider } from "@mui/material-nextjs/v16-pagesRouter";
+import { AnimatePresence, motion } from "motion/react";
 import { ToastContainer } from "react-toastify";
 import { ThemeProvider } from "@mui/material/styles";
 import { CssBaseline } from "@mui/material";
-// Import Toastify CSS
-import "react-toastify/dist/ReactToastify.css";
 
 // Import custom modules
 import Layout from "../src/components/Layout/Layout";
 import ThemeContext from "../src/ThemeContext";
 import themes from "../src/themes";
-import createEmotionCache from "../src/createEmotionCache";
-import { getSavedTheme, saveTheme, clearInitialBackground } from "../src/themeStorage";
+import {
+  clearInitialBackground,
+  getSavedTheme,
+  saveTheme,
+  subscribeToTheme,
+} from "../src/themeStorage";
 
-// Client-side cache, shared for the whole session of the user in the browsers.
-const clientSideEmotionCache = createEmotionCache();
+const getServerTheme = () => "default";
 
-// prettier-ignore
-export default function MyApp({ Component, emotionCache = clientSideEmotionCache, pageProps } ) {
+export default function MyApp(props) {
+  const { Component, pageProps } = props;
   const router = useRouter();
 
-  // Declare state variable 'selectedTheme' and function 'setSelectedTheme'
-  // Initialize 'selectedTheme' to "default"
-  const [selectedTheme, setSelectedTheme] = useState("default");
-
-  // Update 'selectedTheme' to new value and store in 'localStorage'
-  const handleThemeChange = (newTheme) => {
-    setSelectedTheme(newTheme);
-    saveTheme(newTheme);
-  };
-
-  // Retrieve previously selected theme from 'localStorage' and set as current value
-  useEffect(() => {
-    setSelectedTheme(getSavedTheme());
-  }, []);
+  // "default" while rendering on the server, then the visitor's saved theme
+  const selectedTheme = useSyncExternalStore(
+    subscribeToTheme,
+    getSavedTheme,
+    getServerTheme
+  );
 
   // Once the saved theme is on screen, drop the background set in _document
   useEffect(() => {
@@ -47,11 +39,11 @@ export default function MyApp({ Component, emotionCache = clientSideEmotionCache
 
   return (
     <React.StrictMode>
-      <CacheProvider value={emotionCache}>
+      <AppCacheProvider {...props}>
         <Head>
           <meta name="viewport" content="initial-scale=1, width=device-width" />
         </Head>
-        <ThemeContext.Provider value={{ handleThemeChange, selectedTheme }}>
+        <ThemeContext.Provider value={{ handleThemeChange: saveTheme, selectedTheme }}>
           <ThemeProvider theme={themes[selectedTheme] || themes.default}>
             <CssBaseline />
             <AnimatePresence mode="wait">
@@ -76,13 +68,7 @@ export default function MyApp({ Component, emotionCache = clientSideEmotionCache
             </AnimatePresence>
           </ThemeProvider>
         </ThemeContext.Provider>
-      </CacheProvider>
+      </AppCacheProvider>
     </React.StrictMode>
   );
 }
-
-MyApp.propTypes = {
-  Component: PropTypes.elementType.isRequired,
-  emotionCache: PropTypes.object,
-  pageProps: PropTypes.object.isRequired,
-};

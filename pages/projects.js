@@ -91,10 +91,12 @@ const works = () => {
           }}
         >
           <Typography
-            sx={{ fontSize: 11, letterSpacing: 3 }}
-            color="text.secondary"
             variant="button"
-          >
+            sx={{
+              color: "text.secondary",
+              fontSize: 11,
+              letterSpacing: 3
+            }}>
             Projects
           </Typography>
           <Typography sx={{ fontWeight: 700, letterSpacing: 3 }} variant="h6">
@@ -127,7 +129,14 @@ const works = () => {
         <Grid container spacing={1}>
           {data.map(
             ({ heading, image, desc, desc2, code, link, stack }) => (
-              <Grid key={heading} item lg={6} md={6} sm={12} xs={12}>
+              <Grid
+                key={heading}
+                size={{
+                  lg: 6,
+                  md: 6,
+                  sm: 12,
+                  xs: 12
+                }}>
                 <ProjectTab
                   {...{ heading, image, desc, desc2, code, stack, link }}
                 />

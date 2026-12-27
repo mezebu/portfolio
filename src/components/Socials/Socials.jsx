@@ -7,7 +7,12 @@ const Socials = () => {
   return (
     <Grid container spacing={2}>
       {data.map(({ name, link, icon }) => (
-        <Grid key={name} item xs={4} md={6}>
+        <Grid
+          key={name}
+          size={{
+            xs: 4,
+            md: 6
+          }}>
           <StyledLinks
             href={link}
             fullWidth
@@ -18,7 +23,11 @@ const Socials = () => {
           >
             <StyledBox>
               <Box>{icon}</Box>
-              <Typography color="text.primary" sx={{ fontWeight: "500" }}>
+              <Typography
+                sx={{
+                  color: "text.primary",
+                  fontWeight: "500"
+                }}>
                 {name}
               </Typography>
             </StyledBox>

@@ -1,6 +1,6 @@
 import { ListItem, ListItemAvatar, ListItemText } from "@mui/material";
 import { List, Typography } from "@mui/material";
-import Image from "next/legacy/image";
+import Image from "next/image";
 
 import { computer, iphone } from "../../assets";
 import { StyledDivider } from "./styles";
@@ -14,11 +14,12 @@ const HeroAccordion = () => {
       </AnimateDivider>
 
       <ListItem sx={{ py: 3 }}>
-        <ListItemAvatar>
+        <ListItemAvatar sx={{ width: 56, flexShrink: 0 }}>
           <Image
             src={computer}
             alt="ecommerce-illustration"
-            layout="responsive"
+            sizes="56px"
+            style={{ width: "100%", height: "auto" }}
           />
         </ListItemAvatar>
         <ListItemText
@@ -30,7 +31,9 @@ const HeroAccordion = () => {
         />
         <ListItemText
           primary={
-            <Typography variant="h5" fontWeight={700}>
+            <Typography variant="h5" sx={{
+              fontWeight: 700
+            }}>
               01
             </Typography>
           }
@@ -40,11 +43,12 @@ const HeroAccordion = () => {
         <StyledDivider />
       </AnimateDivider>
       <ListItem sx={{ py: 3 }}>
-        <ListItemAvatar>
+        <ListItemAvatar sx={{ width: 56, flexShrink: 0 }}>
           <Image
             src={iphone}
             alt="ecommerce-illustration"
-            layout="responsive"
+            sizes="56px"
+            style={{ width: "100%", height: "auto" }}
           />
         </ListItemAvatar>
 
@@ -57,7 +61,9 @@ const HeroAccordion = () => {
         />
         <ListItemText
           primary={
-            <Typography variant="h5" fontWeight={700}>
+            <Typography variant="h5" sx={{
+              fontWeight: 700
+            }}>
               02
             </Typography>
           }

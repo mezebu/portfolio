@@ -23,10 +23,12 @@ const Contact = () => {
           }}
         >
           <Typography
-            sx={{ fontSize: 11, letterSpacing: 3 }}
-            color="text.secondary"
             variant="subtitle2"
-          >
+            sx={{
+              color: "text.secondary",
+              fontSize: 11,
+              letterSpacing: 3
+            }}>
             Get In Touch
           </Typography>
           <Typography sx={{ fontWeight: 700, letterSpacing: 2 }} variant="h6">
@@ -47,10 +49,18 @@ const Contact = () => {
         <Toolbar />
 
         <Grid container spacing={5}>
-          <Grid item xs={12} md={6}>
+          <Grid
+            size={{
+              xs: 12,
+              md: 6
+            }}>
             <Socials />
           </Grid>
-          <Grid item xs={12} md={6}>
+          <Grid
+            size={{
+              xs: 12,
+              md: 6
+            }}>
             <ContactForm />
           </Grid>
         </Grid>

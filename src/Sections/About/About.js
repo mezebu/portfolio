@@ -37,10 +37,19 @@ const About = () => {
     <Fragment>
       <SectionHeader subTitle="about" title="A LITTLE ABOUT ME" />
       <Grid container spacing={2}>
-        <Grid item xs={12} md={2} sx={{ display: { xs: "none", md: "block" } }}>
+        <Grid
+          sx={{ display: { xs: "none", md: "block" } }}
+          size={{
+            xs: 12,
+            md: 2
+          }}>
           <SideTitleText title="ABOUT" color="#497174" />
         </Grid>
-        <Grid item xs={12} md={10}>
+        <Grid
+          size={{
+            xs: 12,
+            md: 10
+          }}>
           <Box sx={{ mt: 2, px: { xs: 2, md: 0 } }}>
             {aboutText.map((text, index) => (
               <TypographyBlock key={index} content={text} />

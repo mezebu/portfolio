@@ -1,5 +1,5 @@
 import { Grid, Link } from "@mui/material";
-import Image from "next/legacy/image";
+import Image from "next/image";
 
 import { data } from "./data";
 import { StyledIcon, StyledImage, StyledSkill, StyledText } from "./styles";
@@ -8,7 +8,14 @@ const Skill = () => {
   return (
     <Grid container spacing={1}>
       {data.map(({ icon, title, link }) => (
-        <Grid item key={title} lg={4} md={6} sm={6} xs={6}>
+        <Grid
+          key={title}
+          size={{
+            lg: 4,
+            md: 6,
+            sm: 6,
+            xs: 6
+          }}>
           <Link
             href={link}
             target="_blank"
@@ -20,7 +27,7 @@ const Skill = () => {
             <StyledSkill>
               <StyledIcon>
                 <StyledImage>
-                  <Image src={icon} alt="" />
+                  <Image src={icon} alt="" style={{ maxWidth: "100%", height: "auto" }} />
                 </StyledImage>
               </StyledIcon>
               <StyledText variant="button">{title}</StyledText>
